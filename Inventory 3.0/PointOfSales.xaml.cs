@@ -203,6 +203,11 @@ namespace Inventory_3._0
             trade.Show();
         }
 
+        private void MenuCustomConnectionSetupClick(object sender, RoutedEventArgs e)
+        {
+            DBAccess.StartSQLConnectionWizard();
+        }
+
         private void btnClearCart_Click(object sender, RoutedEventArgs e)
         {
             cart.Clear();

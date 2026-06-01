@@ -98,8 +98,8 @@ namespace Inventory_3._0.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=tcp:TRADERJOE\\SQLEXPRESS,49172;Initial Catalog=\"StoreInventory\";Persi" +
-            "st Security Info=True;User ID=inventory;Password=inventory")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=REGISTER1\\SQLEXPRESS;Initial Catalog=\"StoreInventory\";Persist Securit" +
+            "y Info=True;User ID=inventory;Password=inventory")]
         public string SQLServerConnectionString2 {
             get {
                 return ((string)(this["SQLServerConnectionString2"]));
@@ -142,7 +142,7 @@ namespace Inventory_3._0.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool useNashuaConnectionString {
             get {
                 return ((bool)(this["useNashuaConnectionString"]));
@@ -160,6 +160,41 @@ namespace Inventory_3._0.Properties {
         public string NashuaConnectionString {
             get {
                 return ((string)(this["NashuaConnectionString"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=REGISTER1\\SQLEXPRESS;Initial Catalog=StoreInventory;Integrated Securi" +
+            "ty=True")]
+        public string Register1ConnectionString {
+            get {
+                return ((string)(this["Register1ConnectionString"]));
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool useCustomConnection {
+            get {
+                return ((bool)(this["useCustomConnection"]));
+            }
+            set {
+                this["useCustomConnection"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string customConnectionString {
+            get {
+                return ((string)(this["customConnectionString"]));
+            }
+            set {
+                this["customConnectionString"] = value;
             }
         }
     }

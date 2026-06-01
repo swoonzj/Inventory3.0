@@ -82,6 +82,8 @@
                             <MenuItem Name="menuUseNetworkPrinter" IsCheckable="True" Header="Use _Network Printer" IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=useNetworkPrinter}"/>
                             <MenuItem Name="menuUseServer" IsCheckable="True" Header="Use Server Inventory" IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=useSimpInventory}"/>
                             <MenuItem Name="menuUseNashua" IsCheckable="True" Header="Use Nashua Inventory" IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=useNashuaConnectionString}"/>
+                            <MenuItem Name="menuCustomConnection" IsCheckable="True" Header="Custom Connection" IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=useCustomConnection}"/>
+                            <MenuItem Name="menuCustomConnectionSetup" Header="Setup Custom Connection" Click="MenuCustomConnectionSetupClick"/>
                         </MenuItem>
                         <MenuItem Header="_Manage">
                             <MenuItem Header="Open _Management Screen" Click="ManagementMenu_Click"/>

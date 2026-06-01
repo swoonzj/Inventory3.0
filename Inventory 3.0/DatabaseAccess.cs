@@ -5,6 +5,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Threading.Tasks;
 using System.Windows;
+using Microsoft.Data.ConnectionUI;
 
 namespace Inventory_3._0
 {
@@ -61,6 +62,10 @@ namespace Inventory_3._0
 #if HOMEDEBUG
                 return homeConnection;
 #else
+                if (Properties.Settings.Default.useCustomConnection)
+                {
+                    return new SqlConnection(Properties.Settings.Default.customConnectionString); // Custom 
+                }
                 if (Properties.Settings.Default.useSimpInventory)
                 {
                     return simpConnection; // SIMP
@@ -77,10 +82,20 @@ namespace Inventory_3._0
             }
         }
 
-
-    public static void CloseSQLConnection()
+        public static void CloseSQLConnection()
         {
             connect.Close();
+        }
+
+        public static void StartSQLConnectionWizard()
+        {
+            DataConnectionDialog dialog = new DataConnectionDialog();
+            DataSource.AddStandardDataSources(dialog);
+            if (DataConnectionDialog.Show(dialog) == System.Windows.Forms.DialogResult.OK)
+            {
+                Properties.Settings.Default.customConnectionString = dialog.ConnectionString;
+                MessageBox.Show("Connection String: " + Properties.Settings.Default.customConnectionString);
+            }
         }
 
         // Check a string for characters that would throw off SQL formatting
